@@ -1,5 +1,7 @@
 # BankCore: Banking & Transaction Analytics in SQL Server
 
+[![sql-integrity](https://github.com/7524yash7524/BankCore-SQLServer/actions/workflows/sql.yml/badge.svg)](https://github.com/7524yash7524/BankCore-SQLServer/actions/workflows/sql.yml)
+
 A banking database built in T-SQL: double-entry ledger, concurrency-safe money transfers, audit triggers, covering indexes, and analytics on **100,000+ synthetic transactions**. SQL only, no application code.
 
 **Author:** Yash Chitransh, M.Sc. Mathematics & Scientific Computing, NIT Warangal. [LinkedIn](https://www.linkedin.com/in/yash-chitransh-4b108b2aa)
@@ -147,6 +149,25 @@ Run these scripts in SSMS in this exact order:
 12. `12_Performance_Analysis.sql`
 
 **Important:** Script 01 intentionally recreates `BankCore`. Do not run it against a database containing data you want to keep.
+
+## Automated checks
+
+On every push, GitHub Actions starts a fresh SQL Server 2022 container, runs scripts 01 to 12 in order, and then runs [`ci/assert_integrity.sql`](ci/assert_integrity.sql). Any error stops the build. The checks:
+
+| Check | What must hold |
+|---|---|
+| Volume | At least 107,500 transactions (7,500 opening + 100,000 generated) |
+| Double entry | Every successful transaction has exactly one debit and one credit, and they balance |
+| Failed transactions | No ledger entries on FAILED or REVERSED transactions |
+| Orphans | No accounts without a customer, no entries without a transaction |
+| Balances | No negative customer balances; the balance snapshot matches the ledger |
+| Valid transfer | `usp_TransferMoney` moves exactly the amount, once (rolled back after) |
+| Overdraft | Refused with error 50005, and nothing is written |
+| Posting trigger | Rejects debit ≠ credit (50301), a posting without exactly two entries (50300), and entries on a failed transaction (50302) |
+
+Latest run: all 13 checks passed on 107,501 transactions; the 100,000-row generator takes about two minutes.
+
+To run the same checks locally, run `ci/assert_integrity.sql` in SSMS after script 12.
 
 ## Expected dataset
 
