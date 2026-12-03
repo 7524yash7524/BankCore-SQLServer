@@ -2,7 +2,7 @@ USE BankCore;
 GO
 
 /* A. Row-count audit */
-SELECT 'Branches' AS Entity, COUNT_BIG(*) AS RowCount FROM dbo.Branches
+SELECT 'Branches' AS Entity, COUNT_BIG(*) AS [RowCount] FROM dbo.Branches
 UNION ALL SELECT 'Customers',COUNT_BIG(*) FROM dbo.Customers
 UNION ALL SELECT 'Employees',COUNT_BIG(*) FROM dbo.Employees
 UNION ALL SELECT 'Accounts',COUNT_BIG(*) FROM dbo.Accounts
