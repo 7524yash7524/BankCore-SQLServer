@@ -41,7 +41,7 @@ GO
    ========================================================= */
 SELECT TOP (100)
     E.EntryID,E.TransactionID,E.AccountID,E.EntryType,E.Amount
-FROM dbo.TransactionEntries WITH (INDEX(0)) E
+FROM dbo.TransactionEntries E WITH (INDEX(0))
 WHERE E.AccountID=1
 ORDER BY E.TransactionID DESC;
 GO
