@@ -45,14 +45,14 @@ GO
 
 /* 6. Account type distribution */
 SELECT
-    AccountType,
+    A.AccountType,
     COUNT(*) AS AccountCount,
     AVG(B.CurrentBalance) AS AverageBalance,
     SUM(B.CurrentBalance) AS TotalBalance
 FROM dbo.Accounts A
 JOIN dbo.vw_AccountBalances B ON A.AccountID=B.AccountID
 WHERE A.AccountNumber<>'999999999999'
-GROUP BY AccountType
+GROUP BY A.AccountType
 ORDER BY TotalBalance DESC;
 GO
 
